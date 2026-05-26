@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cwi81gpp1i1m"]
+
+[ext_resource type="Script" uid="uid://c2gmqmy2u2va6" path="res://scripts/player.gd" id="1_w5aja"]
+[ext_resource type="PackedScene" uid="uid://db3scaatkluti" path="res://prefabs/test_ground.tscn" id="2_onqr8"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w5aja"]
+sky_top_color = Color(0.5294118, 0.80784315, 0.92156863, 1)
+sky_horizon_color = Color(0.9571513, 1.0190091, 1.0384405, 1)
+ground_horizon_color = Color(0.9571513, 1.0190091, 1.0384405, 1)
+
+[sub_resource type="Sky" id="Sky_onqr8"]
+sky_material = SubResource("ProceduralSkyMaterial_w5aja")
+
+[sub_resource type="Environment" id="Environment_ycayy"]
+background_mode = 2
+sky = SubResource("Sky_onqr8")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lxttp"]
+
+[node name="Node3D" type="Node3D" unique_id=1218250048]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1144515619]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, -0.011534214, 0, 0)
+light_color = Color(1, 0.827451, 0.41568628, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=799846190]
+environment = SubResource("Environment_ycayy")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=2096824825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_w5aja")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=2122525481]
+shape = SubResource("CapsuleShape3D_lxttp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1279688010]
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1851063972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Player/Camera3D" unique_id=109336362]
+target_position = Vector3(0, 0, -5)
+
+[node name="Test_Ground" parent="." unique_id=686252471 instance=ExtResource("2_onqr8")]

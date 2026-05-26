@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://db3scaatkluti"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w5aja"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w5aja"]
+albedo_color = Color(0.44281694, 0.18788567, 0.052639425, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_onqr8"]
+material = SubResource("StandardMaterial3D_w5aja")
+size = Vector3(100, 1, 100)
+
+[node name="Test_Ground" type="StaticBody3D" unique_id=686252471]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1268585152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_w5aja")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1086253345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_onqr8")
